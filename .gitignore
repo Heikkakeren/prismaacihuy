@@ -27,6 +27,10 @@ yarn-error.log*
 
 # local env files
 .env*.local
+<<<<<<< HEAD
+=======
+.env
+>>>>>>> ac30aeaa2b4bbb8ecf124404c7f78174bc93e180
 
 # vercel
 .vercel
@@ -37,4 +41,15 @@ next-env.d.ts
 
 # Prisma
 /prisma/migrations
+<<<<<<< HEAD
 /prisma/*.db
+=======
+/prisma/*.db
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+>>>>>>> ac30aeaa2b4bbb8ecf124404c7f78174bc93e180
