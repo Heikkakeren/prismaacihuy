@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+  PILOT
+  COMMANDER
+  CADET
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  password     String
+  name         String
+  role         UserRole  @default(USER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  
+  callSign     String?
+  specialization String?
+  missionCount Int       @default(0)
+  status       String    @default("Active")
+  avatar       String?
+  
+  @@map("users")
+}
+
+model SpaceStation {
+  id          String   @id @default(cuid())
+  name        String   @default("PrismaCihuy Station")
+  status      String   @default("Operational")
+  orbit       String   @default("LEO")
+  crewCount   Int      @default(0)
+  lastCheck   DateTime @default(now())
+  
+  @@map("space_stations")
+}
